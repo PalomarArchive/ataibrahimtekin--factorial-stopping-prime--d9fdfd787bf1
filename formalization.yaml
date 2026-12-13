@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The stopping prime and the minimal gcd of decompositions n! = a·u²"
+  description: >-
+    For a natural number n, consider the decompositions n! = a·u² with a ≤ u.
+    Let A_n(b) be the product, over the primes p ≤ n whose exponent e in n! is
+    odd, of p when p ≤ b and of p^e when p > b, and let the stopping prime
+    p*(n) be the least b with A_n(b)³ ≤ n!. The formalization proves that
+    p*(n)/n^(1/3) tends to e^(γ+2/3)/2, where γ is the Euler–Mascheroni
+    constant, and that for all large n the stopping cutoff is a prime whose
+    exponent in n! is odd and at least 3. It proves that for all large n the
+    least value of gcd(a, u) over these decompositions is the product of the
+    primes p ≤ p*(n) whose exponent in n! is odd and at least 3, and that the
+    logarithm of this least gcd, divided by n^(1/3), tends to e^(γ+2/3)/4. As
+    an application, for all large n every such decomposition has
+    gcd(a, u) > n², and a solution of Brocard's equation n! + 1 = m² with n
+    large is the first or second term of the solution sequence of the Pell
+    equation m² − D·z² = 1 attached to any writing n! = D·z² with D ≥ 2. All
+    results are asymptotic and no explicit threshold is proved.
+  authors:
+    - "Ata İbrahim Tekin"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ata İbrahim Tekin"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11N05", "11N37", "11D09", "68V20"]
+
+sources:
+  - title: >-
+      Limit of the stopping prime and structure and growth of the minimal gcd
+      for decompositions n! = a·u² with a ≤ u (first presented in this
+      formalization)
+    type: original-proof
+    relationship: other
+    note: >-
+      The statements and their proofs originate with this project. An
+      unpublished manuscript by the author (in Turkish) contains written
+      proofs of the same statements; it has not been peer reviewed. A search
+      of arXiv, the OEIS entries listed below and the open web in December
+      2026 found no earlier publication of these results. MathSciNet and
+      zbMATH were not searched, so novelty is not established beyond that.
+  - title: "Asymptotic order of the squarefree part of n!"
+    authors:
+      - "Kevin A. Broughan"
+    type: paper
+    location: "Integers 2 (2002), A10"
+    relationship: background
+    note: "Earlier work on the squarefree part of n!, the starting point of the question."
+    author_endorsement: "not-contacted"
+  - title: "Prime power divisors of binomial coefficients"
+    authors:
+      - "J. W. Sander"
+    type: paper
+    location: "J. reine angew. Math. 430 (1992), 1-20"
+    relationship: background
+    note: >-
+      Used in the author's written proofs (equidistribution of fractional
+      parts over primes). The Lean proofs do not use it.
+    author_endorsement: "not-contacted"
+  - title: "Multiplicative Number Theory III (draft), Theorem 28.5"
+    authors:
+      - "Hugh L. Montgomery"
+      - "Robert C. Vaughan"
+    type: book
+    location: "https://personal.science.psu.edu/rcv4/Vol3/Vol3.pdf (draft dated 11 December 2025)"
+    relationship: background
+    note: >-
+      Primes in short intervals; used in the author's written proof of the
+      stopping limit. The Lean proof does not use it.
+    author_endorsement: "not-contacted"
+  - title: "On the sizes of the maximal prime powers divisors of factorials"
+    authors:
+      - "D. Levy"
+    id: "arXiv:2601.03414"
+    type: paper
+    relationship: background
+    note: "Related recent work on prime powers dividing factorials."
+    author_endorsement: "not-contacted"
+  - title: "Weighted equidistribution of factorial prime valuations in fixed power bands"
+    authors:
+      - "Ma Yicen"
+    id: "arXiv:2609.37460"
+    type: paper
+    relationship: background
+    note: "Related preprint, not peer reviewed."
+    author_endorsement: "not-contacted"
+  - title: "OEIS sequences A055230, A374988 and A102646"
+    type: other
+    location: "https://oeis.org/A055230"
+    relationship: background
+    note: "OEIS entries consulted in the literature check."
+
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9"
+    relationship: "builds-on"
+    note: >-
+      Thirteen modules of PrimeNumberTheoremAnd (Apache-2.0), ending with the
+      theorem MediumPNT, are copied into the directory PrimeNumberTheoremAnd/
+      of this repository. The mathematical proofs are unchanged; blueprint
+      (Architect) annotations were removed and the files were adjusted to
+      build with the Mathlib revision pinned here.
+
+status:
+  scope: >-
+    Formalized: the six theorems of Challenge.lean (limit of the stopping
+    prime; the stopping cutoff is eventually a candidate prime; structure of
+    the minimal gcd; growth of the minimal gcd; gcd(a, u) > n² eventually; the
+    first-two-terms consequence for Brocard's equation). All are statements
+    about all sufficiently large n and give no explicit threshold. Not
+    formalized: the exact set of n for which a stopping cutoff exists (the
+    manuscript states that it exists exactly for n outside {2, 3, 4, 5, 7, 8,
+    13}), and the numerical tables of the manuscript. The Brocard statement
+    does not decide whether further solutions of n! + 1 = m² exist.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "other"
+      models: ["GPT Astra (OpenAI)", "Claude Fable (Anthropic)"]
+      framework: "n/a"
+      tool_setup: >-
+        As reported by the author: the original written proofs and the first
+        Lean files (the limit of the stopping prime) were produced by the
+        author working with the AI models GPT Astra and Claude Fable, as
+        named by the author. Exact version numbers and settings were not
+        recorded.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code (Anthropic), cloud sessions"
+      tool_setup: >-
+        An AI agent working in a Linux container with Lean 4.37.0-rc2 and the
+        pinned Mathlib. It checked the existing development, wrote the Lean
+        proofs of the minimal-gcd structure and growth theorems
+        (StoppingPrime/GcdMinimum.lean, GcdGrowth.lean, GcdSummary.lean) and of
+        the link to the Brocard-Pell file (GcdBrocard.lean), ported all files
+        to the Lean module system, and wrote Challenge.lean, Solution.lean,
+        this metadata and the README.
+      cost:
+        wall_time: "several days of elapsed time in December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container, 4 CPU cores"
+      prompting_notes: "Short natural-language requests in Turkish by the author; no prompt log is published."
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics and the Lean code were produced with substantial AI
+    assistance and directed by the author. The author takes responsibility for
+    the submission.
+
+fidelity:
+  divergences: >-
+    There is no published source. Relative to the author's unpublished
+    manuscript: the Lean proof of the stopping limit uses the medium prime
+    number theorem from PrimeNumberTheoremAnd and its own exponential-sum
+    estimates instead of the Montgomery-Vaughan short-interval theorem, and the
+    Lean proof of the growth theorem does not use Sander's theorem. The
+    manuscript's existence theorem with its exceptional set is not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "none (no human expert review)"
+  notes: >-
+    The statements in Challenge.lean were written and checked against the
+    development by the AI agent. Finite claims of the manuscript were
+    recomputed independently (exact integer arithmetic for selected n up to
+    10^6 and a floating-point scan of all n up to 10^6), which is a
+    plausibility check of the definitions and not part of the proof. The project builds from a clean
+    checkout, lake comparator accepts the Solution with the Lean kernel,
+    NanoDa and con-ron, and only propext, Quot.sound and Classical.choice are
+    used. No human mathematician other than the author has reviewed the work.
+
+alignment:
+  namespace: "StoppingPrime"
+  statements:
+    - source: "Stopping limit (Theorem A of the manuscript)"
+      lean: "StoppingPrime.stoppingPrime_limit"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.UpperPhase.asil_asal_limiti in StoppingPrime/MainTheorem.lean."
+    - source: "Eventual existence of the stopping cutoff as a candidate prime"
+      lean: "StoppingPrime.stop_eventually_candidate"
+      module: "Challenge"
+      status: "proved"
+      note: "Second component of AsalSecim.UpperPhase.asil_asal_limiti. The exact exceptional set is not formalized."
+    - source: "Structure of the minimal gcd (Theorem 2 of the manuscript)"
+      lean: "StoppingPrime.minimal_gcd_eventually"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.Gn.minimum_eventually in StoppingPrime/GcdMinimum.lean."
+    - source: "Growth of the minimal gcd (Theorem 3 of the manuscript)"
+      lean: "StoppingPrime.log_minimal_gcd_limit"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.Gn3.gcd_limit in StoppingPrime/GcdGrowth.lean."
+    - source: "gcd(a, u) > n² for large n"
+      lean: "StoppingPrime.large_gcd_eventually"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.GnBrocard.large_gcd_eventually in StoppingPrime/GcdBrocard.lean."
+    - source: "Brocard-Pell corollary"
+      lean: "StoppingPrime.brocard_first_two"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.GnBrocard.eventual_first_two; the file BrocardPell.lean uses its own recursive factorial, identified with Nat.factorial in GcdBrocard.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib; the PrimeNumberTheoremAnd project of Alex Kontorovich,
+  Terence Tao and collaborators, whose medium prime number theorem is used.
