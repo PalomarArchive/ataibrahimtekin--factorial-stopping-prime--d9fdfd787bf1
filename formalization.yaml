@@ -17,8 +17,10 @@ project:
     an application, for all large n every such decomposition has
     gcd(a, u) > n², and a solution of Brocard's equation n! + 1 = m² with n
     large is the first or second term of the solution sequence of the Pell
-    equation m² − D·z² = 1 attached to any writing n! = D·z² with D ≥ 2. All
-    results are asymptotic and no explicit threshold is proved.
+    equation m² − D·z² = 1 attached to any writing n! = D·z² with D ≥ 2. These
+    results are asymptotic and no explicit threshold is proved. It also proves,
+    for every n, that such a decomposition exists if and only if n is not one
+    of 2, 3, 4, 5, 7, 8, 13.
   authors:
     - "Ata İbrahim Tekin"
   license: "Apache-2.0"
@@ -106,14 +108,15 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: the six theorems of Challenge.lean (limit of the stopping
-    prime; the stopping cutoff is eventually a candidate prime; structure of
-    the minimal gcd; growth of the minimal gcd; gcd(a, u) > n² eventually; the
-    first-two-terms consequence for Brocard's equation). All are statements
-    about all sufficiently large n and give no explicit threshold. Not
-    formalized: the exact set of n for which a stopping cutoff exists (the
-    manuscript states that it exists exactly for n outside {2, 3, 4, 5, 7, 8,
-    13}), and the numerical tables of the manuscript. The Brocard statement
+    Formalized: the nine theorems of Challenge.lean. Three hold for every n
+    (a feasible decomposition exists exactly for n outside {2, 3, 4, 5, 7, 8,
+    13}; the stopping cutoff exists for the same n; a positive stopping cutoff
+    is a candidate prime). Six are statements about all sufficiently large n
+    and give no explicit threshold (limit of the stopping prime; the stopping
+    cutoff is eventually a candidate prime; structure of the minimal gcd;
+    growth of the minimal gcd; gcd(a, u) > n² eventually; the
+    first-two-terms consequence for Brocard's equation). Not formalized: the
+    numerical tables of the manuscript. The Brocard statement
     does not decide whether further solutions of n! + 1 = m² exist.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -163,8 +166,7 @@ fidelity:
     manuscript: the Lean proof of the stopping limit uses the medium prime
     number theorem from PrimeNumberTheoremAnd and its own exponential-sum
     estimates instead of the Montgomery-Vaughan short-interval theorem, and the
-    Lean proof of the growth theorem does not use Sander's theorem. The
-    manuscript's existence theorem with its exceptional set is not formalized.
+    Lean proof of the growth theorem does not use Sander's theorem.
 
 review:
   status: "agent-reviewed"
@@ -183,6 +185,21 @@ review:
 alignment:
   namespace: "StoppingPrime"
   statements:
+    - source: "Existence of a feasible decomposition, with the exceptional set {2, 3, 4, 5, 7, 8, 13}"
+      lean: "StoppingPrime.feasible_exists_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.Gn.feasible_exists_classification in StoppingPrime/Existence.lean."
+    - source: "Existence of the stopping cutoff, with the same exceptional set"
+      lean: "StoppingPrime.stop_exists_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.stop_exists_classification in StoppingPrime/PrimeFrequency.lean."
+    - source: "A positive stopping cutoff is a candidate prime, for every n"
+      lean: "StoppingPrime.positive_stop_candidate"
+      module: "Challenge"
+      status: "proved"
+      note: "From AsalSecim.positive_stop_is_candidate in StoppingPrime/PrimeFrequency.lean."
     - source: "Stopping limit (Theorem A of the manuscript)"
       lean: "StoppingPrime.stoppingPrime_limit"
       module: "Challenge"
@@ -192,7 +209,7 @@ alignment:
       lean: "StoppingPrime.stop_eventually_candidate"
       module: "Challenge"
       status: "proved"
-      note: "Second component of AsalSecim.UpperPhase.asil_asal_limiti. The exact exceptional set is not formalized."
+      note: "Second component of AsalSecim.UpperPhase.asil_asal_limiti. The exact exceptional set is given by StoppingPrime.stop_exists_iff."
     - source: "Structure of the minimal gcd (Theorem 2 of the manuscript)"
       lean: "StoppingPrime.minimal_gcd_eventually"
       module: "Challenge"

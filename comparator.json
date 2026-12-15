@@ -2,6 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "StoppingPrime.feasible_exists_iff",
+    "StoppingPrime.stop_exists_iff",
+    "StoppingPrime.positive_stop_candidate",
     "StoppingPrime.stoppingPrime_limit",
     "StoppingPrime.stop_eventually_candidate",
     "StoppingPrime.minimal_gcd_eventually",
@@ -10,6 +13,10 @@
     "StoppingPrime.brocard_first_two"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

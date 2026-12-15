@@ -19,6 +19,9 @@ constant and `C = e^{γ+2/3}/2 ≈ 1.7345`.
 
 | Lean name | Statement |
 |---|---|
+| `StoppingPrime.feasible_exists_iff` | a decomposition `n! = a·u²` with `a³ ≤ n!` exists if and only if `n ∉ {2, 3, 4, 5, 7, 8, 13}` |
+| `StoppingPrime.stop_exists_iff` | the stopping cutoff exists for exactly the same `n` |
+| `StoppingPrime.positive_stop_candidate` | for every `n`, a positive stopping cutoff is a candidate prime |
 | `StoppingPrime.stoppingPrime_limit` | `p*(n) / n^{1/3} → C` |
 | `StoppingPrime.stop_eventually_candidate` | for all large `n` the stopping cutoff exists and is a candidate prime |
 | `StoppingPrime.minimal_gcd_eventually` | for all large `n` the least `gcd(a, u)` over all decompositions is the product of the candidate primes `≤ p*(n)`, attained at `a = A_n(p*(n))` |
@@ -28,9 +31,8 @@ constant and `C = e^{γ+2/3}/2 ≈ 1.7345`.
 
 Limits of the results:
 
-- Every statement is about all sufficiently large `n`. No explicit threshold is
-  proved.
-- The exact set of `n` for which a stopping cutoff exists is not formalized.
+- The first three statements hold for every `n`. The other six are about all
+  sufficiently large `n`, and no explicit threshold is proved.
 - The last statement does not decide whether Brocard's equation has solutions
   beyond `n = 4, 5, 7`.
 - Only the axioms `propext`, `Quot.sound` and `Classical.choice` are used.
@@ -48,6 +50,7 @@ Limits of the results:
   - `GcdMinimum`, `GcdGrowth`, `GcdSummary`: structure and growth of the
     minimal gcd.
   - `BrocardPell`, `GcdBrocard`: the application to Brocard's equation.
+  - `Existence`: a feasible decomposition exists exactly for `n ∉ {2, 3, 4, 5, 7, 8, 13}`.
 - `PrimeNumberTheoremAnd/`: thirteen modules copied from
   [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)
   at commit `471f10c8164d59ed782680c5cd5d884e632e43c9` (Apache-2.0), ending with
