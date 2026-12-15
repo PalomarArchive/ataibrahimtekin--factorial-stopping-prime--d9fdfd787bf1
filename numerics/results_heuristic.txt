@@ -1,0 +1,11 @@
+3 observed sd 0.551   heuristic 0.647   ratio 0.85
+4 observed sd 0.407   heuristic 0.483   ratio 0.84
+5 observed sd 0.297   heuristic 0.360   ratio 0.82
+6 observed sd 0.239   heuristic 0.258   ratio 0.92
+7 observed sd 0.168   heuristic 0.191   ratio 0.88
+n=1e3  heuristic sd 0.761
+n=1e4  heuristic sd 0.587
+n=1e5  heuristic sd 0.435
+n=1e6  heuristic sd 0.321
+n=1e7  heuristic sd 0.234
+n=1e8  heuristic sd 0.169

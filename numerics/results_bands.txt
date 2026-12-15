@@ -1,0 +1,5 @@
+3 400 mean 1.3471 median 1.3557 min 0.000 max 2.782 sd 0.551  smallest margin 2.167 at n=1963
+4 400 mean 1.4707 median 1.4808 min 0.490 max 2.840 sd 0.407  smallest margin 7.035 at n=32656
+5 300 mean 1.5552 median 1.5770 min 0.785 max 2.418 sd 0.297  smallest margin 181.8 at n=241118
+6 200 mean 1.6143 median 1.5989 min 0.979 max 2.335 sd 0.239  smallest margin 781.5 at n=1853497
+7 60 mean 1.6690 median 1.6847 min 1.295 max 2.105 sd 0.168  smallest margin 2593 at n=60905635

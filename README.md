@@ -57,6 +57,9 @@ Limits of the results:
   `MediumPNT`. The proofs are unchanged; blueprint annotations were removed and
   the files were adjusted to build with the Mathlib revision pinned here.
 - `comparator.json`, `formalization.yaml`: Palomar configuration and metadata.
+- `numerics/`: Python programs and their outputs for the numerical statements
+  of the accompanying paper (tables, checks for all `n ≤ 10^6`). They are not
+  part of the Lean proof; see `numerics/README.txt`.
 
 Inside `StoppingPrime/` the declarations live in the namespaces `AsalSecim` and
 `Brocard`, and some comments are in Turkish.

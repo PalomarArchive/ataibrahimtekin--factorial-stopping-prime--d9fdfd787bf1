@@ -1,0 +1,6 @@
+1000 17 ratio 1.7000 D before 120.203 after -389.775
+10000 59 ratio 2.7385 D before 1385.02 after -694.525
+100000 73 ratio 1.5727 D before 7174.05 after -10665.7
+1000000 211 ratio 2.1100 D before 59734.6 after -16689.9
+10000000 311 ratio 1.4435 D before 463195 after -92232.8
+100000000 733 ratio 1.5792 D before 1.09987e+06 after -1.60383e+06
